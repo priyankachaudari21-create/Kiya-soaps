@@ -1,0 +1,66 @@
+import React, { useState } from "react"; import { motion } from "framer-motion"; import { Card, CardContent } from "@/components/ui/card"; import { Button } from "@/components/ui/button";
+
+export default function KiyaWebsite() { const [page, setPage] = useState("home"); const [loggedIn, setLoggedIn] = useState(false);
+
+const products = [ { name: "Butterfly Gift Box", price: "Box of 4 – ₹400 | Box of 6 – ₹600", desc: "Beautiful butterfly soaps perfect for gifting.", }, { name: "Grapes Soap", price: "₹200 per piece", desc: "White – Vanilla | Black – Blueberry | Pink – No Fragrance", }, { name: "Initials Gift Set", price: "Box of 4 – ₹500 | Box of 6 – ₹800", desc: "Personalized initials soap set.", }, { name: "Rose Soap Bar", price: "₹400", desc: "Rose shaped soap – choose any fragrance.", }, { name: "Lemon Soap", price: "₹400", desc: "Fresh lemon fragrance soap.", }, ];
+
+const Home = () => ( <div className="min-h-screen bg-pink-50 p-6"> <div className="flex justify-between items-center mb-8"> <h1 className="text-3xl font-bold text-pink-600">Kiya</h1> <div className="space-x-3"> <Button onClick={() => setPage("login")}>Login</Button> <Button onClick={() => setPage("order")}>Order</Button> </div> </div>
+
+<h2 className="text-xl text-pink-500 mb-6 italic">
+    Soft Luxury for Your Skin 🌸
+  </h2>
+
+  <div className="grid md:grid-cols-3 gap-6">
+    {products.map((product, index) => (
+      <motion.div
+        key={index}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: index * 0.1 }}
+      >
+        <Card className="rounded-2xl shadow-lg bg-white">
+          <CardContent className="p-4">
+            <img
+              src="/mnt/data/0.jpg"
+              alt="soap"
+              className="rounded-xl mb-3"
+            />
+            <h3 className="text-lg font-semibold text-pink-600">
+              {product.name}
+            </h3>
+            <p className="text-sm text-gray-600">{product.desc}</p>
+            <p className="mt-2 font-medium">{product.price}</p>
+          </CardContent>
+        </Card>
+      </motion.div>
+    ))}
+  </div>
+
+  <p className="mt-10 text-center text-sm text-gray-500">
+    Delivery available only in Maharashtra.
+  </p>
+</div>
+
+);
+
+const Login = () => ( <div className="min-h-screen flex items-center justify-center bg-pink-100"> <Card className="p-8 rounded-2xl shadow-xl bg-white w-80"> <h2 className="text-xl font-bold text-pink-600 mb-4">Login</h2> <input
+type="email"
+placeholder="Email"
+className="w-full border p-2 rounded mb-3"
+/> <input
+type="password"
+placeholder="Password"
+className="w-full border p-2 rounded mb-4"
+/> <Button className="w-full" onClick={() => { setLoggedIn(true); setPage("home"); }} > Login </Button> </Card> </div> );
+
+const Order = () => ( <div className="min-h-screen bg-pink-50 p-6"> <h2 className="text-2xl font-bold text-pink-600 mb-6"> Place Your Order </h2> <Card className="p-6 rounded-2xl shadow-lg bg-white max-w-md"> <input
+type="text"
+placeholder="Full Name"
+className="w-full border p-2 rounded mb-3"
+/> <input
+type="text"
+placeholder="Address (Maharashtra Only)"
+className="w-full border p-2 rounded mb-3"
+/> <select className="w-full border p-2 rounded mb-3"> <option>Select Product</option> {products.map((p, i) => ( <option key={i}>{p.name}</option> ))} </select> <Button className="w-full">Confirm Order</Button> </Card> </div> );
+
+if (page === "login") return <Login />; if (page === "order") return <Order />; return <Home />; }
